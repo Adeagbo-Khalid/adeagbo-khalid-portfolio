@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#05070D">
+    <meta name="theme-color" content="#0B0B0C">
 
     <title>@yield('title', 'Adeagbo Khalid A. | Full-Stack Laravel Developer')</title>
     <meta name="description" content="@yield('description', 'Full-stack Laravel developer building web applications, AI-powered tools, and Web3 platforms.')">
@@ -14,7 +14,7 @@
     <meta property="og:url" content="{{ url('/') }}">
     <meta name="twitter:card" content="summary">
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070D'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='700' text-anchor='middle' fill='%23F97316'%3EA%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0C'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='700' text-anchor='middle' fill='%23C8F169'%3EA%3C/text%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,70 +22,67 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-ink text-text font-body antialiased relative">
+<body class="bg-ink text-text font-body antialiased">
 
-    {{-- Animated gradient background --}}
-    <div class="fixed inset-0 -z-10 overflow-hidden">
-        <div class="blob-1 absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-blue/20 blur-[120px]"></div>
-        <div class="blob-2 absolute top-1/3 -right-40 w-[500px] h-[500px] rounded-full bg-orange/20 blur-[120px]"></div>
-        <div class="blob-1 absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-blue/10 blur-[100px]"></div>
-    </div>
-
-    {{-- NAV --}}
-    <header class="fixed top-0 left-0 right-0 z-50 glass">
+    {{-- TOP BAR: fixed while scrolling --}}
+    <header id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-colors duration-300">
         <nav class="max-w-6xl mx-auto px-6 md:px-16 h-16 flex items-center justify-between">
 
-            <a href="/" class="font-display font-semibold text-lg whitespace-nowrap">
-                Adeagbo Khalid A.
-            </a>
+            <a href="#top" class="font-display font-semibold text-sm tracking-wide">Adeagbo Khalid A.</a>
 
-            <ul class="hidden md:flex items-center gap-8 font-medium text-sm">
-                <li><a href="#about" class="text-muted hover:text-text transition">About</a></li>
-                <li><a href="#skills" class="text-muted hover:text-text transition">Skills</a></li>
-                <li><a href="#projects" class="text-muted hover:text-text transition">Projects</a></li>
-                <li><a href="#experience" class="text-muted hover:text-text transition">Experience</a></li>
-                <li><a href="#services" class="text-muted hover:text-text transition">Services</a></li>
+            <ul class="hidden lg:flex items-center gap-7 text-sm text-muted">
+                <li><a href="#about" class="hover:text-text transition">About</a></li>
+                <li><a href="#skills" class="hover:text-text transition">Skills</a></li>
+                <li><a href="#projects" class="hover:text-text transition">Projects</a></li>
+                <li><a href="#services" class="hover:text-text transition">Services</a></li>
+                <li><a href="#experience" class="hover:text-text transition">Experience</a></li>
+                <li><a href="#contact" class="hover:text-text transition">Contact</a></li>
             </ul>
 
-            <a href="#contact" class="hidden md:inline-flex px-5 py-2 bg-orange text-ink font-semibold text-sm rounded-full hover:opacity-90 transition">
-                Hire Me
-            </a>
+            <a href="#contact" class="hidden md:inline-flex px-5 py-2 bg-accent text-ink text-sm font-semibold rounded-full hover:opacity-90 transition">Hire me</a>
 
-            <button id="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 text-text">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden p-2 text-text">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
                 </svg>
             </button>
 
         </nav>
 
-        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10">
-            <div class="px-6 py-5 flex flex-col gap-4 text-sm font-medium">
+        <div id="mobile-menu" class="hidden lg:hidden">
+            <div class="px-6 py-5 flex flex-col gap-4 text-sm nav-solid">
                 <a href="#about" class="text-muted hover:text-text transition">About</a>
                 <a href="#skills" class="text-muted hover:text-text transition">Skills</a>
                 <a href="#projects" class="text-muted hover:text-text transition">Projects</a>
-                <a href="#experience" class="text-muted hover:text-text transition">Experience</a>
                 <a href="#services" class="text-muted hover:text-text transition">Services</a>
-                <a href="#contact" class="inline-flex justify-center px-5 py-2.5 bg-orange text-ink font-semibold rounded-full">Hire Me</a>
+                <a href="#experience" class="text-muted hover:text-text transition">Experience</a>
+                <a href="#contact" class="text-muted hover:text-text transition">Contact</a>
+                <a href="#contact" class="inline-flex justify-center px-5 py-2.5 bg-accent text-ink font-semibold rounded-full">Hire me</a>
             </div>
         </div>
     </header>
 
-    <main class="pt-16">
+    <main>
         @yield('content')
     </main>
 
     <script>
         (function () {
+            var header = document.getElementById('site-nav');
             var btn = document.getElementById('menu-btn');
             var menu = document.getElementById('mobile-menu');
-            if (!btn || !menu) { return; }
+
+            function onScroll() {
+                if (window.scrollY > 40) { header.classList.add('nav-solid'); }
+                else { header.classList.remove('nav-solid'); }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
 
             btn.addEventListener('click', function () {
-                var isHidden = menu.classList.toggle('hidden');
-                btn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+                var hidden = menu.classList.toggle('hidden');
+                btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
             });
-
             menu.querySelectorAll('a').forEach(function (link) {
                 link.addEventListener('click', function () {
                     menu.classList.add('hidden');
