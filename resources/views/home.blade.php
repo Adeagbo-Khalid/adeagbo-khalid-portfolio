@@ -63,6 +63,21 @@
             ],
         ];
 
+        $designs = [
+            [
+                'title' => 'Bolarinwa Couture',
+                'subtitle' => 'Fashion flyer',
+                'desc' => 'A service flyer for a tailoring and fashion business in Lagos, listing its services and sample outfits.',
+                'image' => 'bolarinwa.jpeg',
+            ],
+            [
+                'title' => 'Kassy Jewelry',
+                'subtitle' => 'End of the year sales flyer',
+                'desc' => 'A sales flyer for a jewelry store, promoting a December sale with free gifts on qualifying orders.',
+                'image' => 'kassy.jpeg',
+            ],
+        ];
+
         $services = [
             ['title' => 'Laravel Web Applications', 'desc' => 'Internal tools, dashboards, and web apps built on Laravel, tested before handover.'],
             ['title' => 'Web3 Tools', 'desc' => 'Discovery and dashboard tools for DAOs and blockchain communities, like Daorader AI.'],
@@ -206,6 +221,33 @@
                                     <a href="{{ $project['github'] }}" target="_blank" rel="noopener" class="text-muted hover:text-text transition">GitHub</a>
                                 @endif
                             </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- DESIGN --}}
+    <section id="design" class="px-6 md:px-16 py-28 border-t border-white/10">
+        <div class="max-w-5xl mx-auto md:mx-0">
+            <h2 class="font-display font-bold text-3xl md:text-4xl mb-4">Design work</h2>
+            <p class="text-muted mb-12 max-w-2xl">Flyers and promotional graphics I designed for clients.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                @foreach ($designs as $design)
+                    <div class="border border-white/10 rounded-2xl overflow-hidden hover:border-accent/50 transition flex flex-col">
+                        <div class="bg-surface flex items-center justify-center p-4">
+                            <img src="{{ asset('images/design/' . $design['image']) }}" alt="{{ $design['title'] }}: {{ $design['subtitle'] }}" loading="lazy" class="w-full h-auto rounded-lg">
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full border border-accent/40 text-accent">Client work</span>
+                            </div>
+                            <h3 class="font-display font-semibold text-xl mb-1">{{ $design['title'] }}</h3>
+                            <p class="text-sm text-text mb-3">{{ $design['subtitle'] }}</p>
+                            <p class="text-muted text-sm leading-relaxed">{{ $design['desc'] }}</p>
                         </div>
                     </div>
                 @endforeach
