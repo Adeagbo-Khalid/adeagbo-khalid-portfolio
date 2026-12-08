@@ -4,20 +4,20 @@
 
     @php
         $tools = [
-            ['name' => 'Laravel', 'icon' => 'laravel'],
-            ['name' => 'PHP', 'icon' => 'php'],
-            ['name' => 'MySQL', 'icon' => 'mysql'],
-            ['name' => 'Git', 'icon' => 'git'],
-            ['name' => 'GitHub', 'icon' => 'github'],
-            ['name' => 'VS Code', 'icon' => 'visualstudiocode'],
-            ['name' => 'Figma', 'icon' => 'figma'],
-            ['name' => 'Vercel', 'icon' => 'vercel'],
-            ['name' => 'Render', 'icon' => 'render'],
-            ['name' => 'Vite', 'icon' => 'vite'],
-            ['name' => 'Tailwind CSS', 'icon' => 'tailwindcss'],
-            ['name' => 'Livewire', 'icon' => 'livewire'],
-            ['name' => 'Canva', 'icon' => null],
-            ['name' => 'CapCut', 'icon' => 'capcut-local'],
+            ['name' => 'Laravel', 'icon' => 'laravel', 'color' => 'FF2D20'],
+            ['name' => 'PHP', 'icon' => 'php', 'color' => '777BB4'],
+            ['name' => 'MySQL', 'icon' => 'mysql', 'color' => '4479A1'],
+            ['name' => 'Git', 'icon' => 'git', 'color' => 'F05032'],
+            ['name' => 'GitHub', 'icon' => 'github', 'color' => '181717'],
+            ['name' => 'VS Code', 'icon' => 'visualstudiocode', 'color' => '007ACC'],
+            ['name' => 'Figma', 'icon' => 'figma', 'color' => 'F24E1E'],
+            ['name' => 'Vercel', 'icon' => 'vercel', 'color' => '000000'],
+            ['name' => 'Render', 'icon' => 'render', 'color' => '000000'],
+            ['name' => 'Vite', 'icon' => 'vite', 'color' => '646CFF'],
+            ['name' => 'Tailwind CSS', 'icon' => 'tailwindcss', 'color' => '06B6D4'],
+            ['name' => 'Livewire', 'icon' => 'livewire', 'color' => 'FB70A9'],
+            ['name' => 'Canva', 'icon' => 'canva', 'color' => '00C4CC'],
+            ['name' => 'CapCut', 'icon' => 'capcut-local', 'color' => null],
         ];
 
         $projects = [
@@ -76,13 +76,14 @@
         $count = count($tools);
     @endphp
 
-    {{-- HERO: photo in the middle, tools in a ring, scatters on scroll --}}
-    <section class="relative h-screen flex flex-col items-center justify-center px-6 overflow-hidden">
+    {{-- HERO: photo centered, tools orbit it, everything scatters on scroll --}}
+    <section class="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 overflow-hidden">
 
-        <div id="orbit" class="relative w-[min(92vw,560px)] aspect-square">
+        <div id="orbit" class="relative w-[min(92vw,520px)] aspect-square">
 
             {{-- Center photo --}}
-            <div id="hero-photo" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-44 md:w-56 md:h-56 rounded-full overflow-hidden z-10 shadow-[0_0_60px_-10px_rgba(59,130,246,0.6)] ring-2 ring-blue/60">
+            <div id="hero-photo" class="absolute w-44 h-44 md:w-56 md:h-56 rounded-full overflow-hidden z-10 ring-2 ring-blue/60 shadow-[0_0_60px_-10px_rgba(59,130,246,0.6)]"
+                 style="left: 50%; top: 50%; transform: translate(-50%, -50%);">
                 @if (file_exists(public_path('images/khalid.jpg')))
                     <img src="{{ asset('images/khalid.jpg') }}" alt="Adeagbo Khalid A." class="w-full h-full object-cover">
                 @else
@@ -96,33 +97,37 @@
             @foreach ($tools as $i => $tool)
                 @php
                     $angle = deg2rad(($i / $count) * 360 - 90);
-                    $x = 50 + 46 * cos($angle);
-                    $y = 50 + 46 * sin($angle);
+                    $x = 50 + 44 * cos($angle);
+                    $y = 50 + 44 * sin($angle);
                 @endphp
-                <div class="orbit-item absolute w-12 h-12 md:w-16 md:h-16 -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white flex items-center justify-center p-2.5 shadow-[0_0_30px_-8px_rgba(249,115,22,0.6)]"
-                     style="left: {{ number_format($x, 2) }}%; top: {{ number_format($y, 2) }}%;"
+                <div class="orbit-item absolute w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-white flex items-center justify-center p-2.5 shadow-[0_0_30px_-8px_rgba(249,115,22,0.5)]"
+                     style="left: {{ number_format($x, 2) }}%; top: {{ number_format($y, 2) }}%; transform: translate(-50%, -50%);"
                      data-dx="{{ cos($angle) }}"
                      data-dy="{{ sin($angle) }}"
                      title="{{ $tool['name'] }}">
 
                     @if ($tool['icon'] === 'capcut-local')
-                        <img src="{{ asset('images/tools/capcut.png') }}" alt="CapCut" class="max-w-full max-h-full invert">
-                    @elseif ($tool['icon'] === null)
-                        <span class="font-display font-bold text-sm text-black">Ca</span>
+                        <img src="{{ asset('images/tools/capcut.png') }}" alt="CapCut" class="max-w-full max-h-full" onerror="this.outerHTML='<span class=&quot;text-[10px] font-bold text-black&quot;>CapCut</span>'">
                     @else
-                        <img src="https://cdn.simpleicons.org/{{ $tool['icon'] }}/000000" alt="{{ $tool['name'] }}" class="max-w-full max-h-full">
+                        <img src="https://cdn.simpleicons.org/{{ $tool['icon'] }}/{{ $tool['color'] }}" alt="{{ $tool['name'] }}" class="max-w-full max-h-full" onerror="this.outerHTML='<span class=&quot;text-[10px] font-bold text-black&quot;>{{ $tool['name'] }}</span>'">
                     @endif
                 </div>
             @endforeach
 
         </div>
 
-        {{-- Name and call to action, fades out on scroll --}}
+        {{-- Intro text under the ring, fades on scroll --}}
         <div id="hero-text" class="relative z-20 text-center mt-10">
-            <p class="text-sm font-medium text-blue-soft tracking-wide mb-3">Full-Stack Laravel Developer</p>
+            <p class="text-sm text-muted tracking-wide mb-2">Hi, I'm</p>
             <h1 class="font-display font-bold text-4xl md:text-6xl leading-tight">
-                ADEAGBO <span class="bg-gradient-to-r from-blue to-orange bg-clip-text text-transparent">KHALID A.</span>
+                Adeagbo Khalid <span class="bg-gradient-to-r from-blue to-orange bg-clip-text text-transparent">A.</span>
             </h1>
+            <div class="flex flex-wrap justify-center gap-2 mt-6">
+                <span class="text-xs font-mono px-3 py-1.5 rounded-full border border-blue/40 text-blue-soft">Full-Stack Laravel Developer</span>
+                <span class="text-xs font-mono px-3 py-1.5 rounded-full border border-orange/40 text-orange-soft">Problem Solver</span>
+                <span class="text-xs font-mono px-3 py-1.5 rounded-full border border-blue/40 text-blue-soft">Builder</span>
+                <span class="text-xs font-mono px-3 py-1.5 rounded-full border border-orange/40 text-orange-soft">Lifelong Learner</span>
+            </div>
             <div class="flex flex-wrap justify-center gap-4 mt-8">
                 <a href="#projects" class="px-7 py-3.5 bg-gradient-to-r from-blue to-orange text-white font-semibold rounded-full hover:opacity-90 transition shadow-[0_0_40px_-10px_rgba(59,130,246,0.7)]">See my work</a>
                 <a href="#contact" class="px-7 py-3.5 border border-white/20 text-white font-semibold rounded-full hover:border-orange transition">Get in touch</a>
@@ -131,7 +136,7 @@
 
     </section>
 
-    {{-- ABOUT: slides over the hero as you scroll --}}
+    {{-- ABOUT --}}
     <section id="about" class="relative z-30 bg-ink px-6 md:px-16 py-28 border-t border-white/10">
 
         <div class="max-w-3xl mx-auto md:mx-0">
@@ -313,7 +318,7 @@
         </div>
     </footer>
 
-    {{-- Scatter the ring and fade the hero text as the visitor scrolls --}}
+    {{-- Scatter the ring and fade the intro text as the visitor scrolls --}}
     <script>
         (function () {
             var items = document.querySelectorAll('.orbit-item');
@@ -329,13 +334,13 @@
                 items.forEach(function (el) {
                     var dx = parseFloat(el.dataset.dx);
                     var dy = parseFloat(el.dataset.dy);
-                    var dist = p * 320;
+                    var dist = p * 340;
                     el.style.transform = 'translate(calc(-50% + ' + (dx * dist) + 'px), calc(-50% + ' + (dy * dist) + 'px)) scale(' + (1 - p * 0.3) + ')';
                     el.style.opacity = String(1 - p);
                 });
 
-                if (text) { text.style.opacity = String(1 - p * 1.4); }
                 if (photo) { photo.style.transform = 'translate(-50%, -50%) scale(' + (1 - p * 0.2) + ')'; }
+                if (text) { text.style.opacity = String(1 - p * 1.6); }
             }
 
             window.addEventListener('scroll', update, { passive: true });
